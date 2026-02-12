@@ -15,7 +15,7 @@ public sealed class ProfileCommandSettings : CommandSettings
     ///     This variable specifies the default location for saving profiling result files. By default, it combines the user's home directory with a subfolder named “System Profiling
     ///     Results”. The directory path ensures that all profiling outputs are stored in a consistent and organised location.
     /// </remarks>
-    public static readonly string DirectoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), path2: "System Profiling Results");
+    public static readonly string DirectoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), path2: "System Profiling Results\\");
 
     /// <summary>Gets or initialises the duration of the profiling operation in seconds.</summary>
     /// <remarks>
