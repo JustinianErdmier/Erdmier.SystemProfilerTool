@@ -1,7 +1,4 @@
-﻿using System.Diagnostics;
-using System.Runtime.InteropServices;
-
-namespace Erdmier.SystemProfiler.Services;
+﻿namespace Erdmier.SystemProfiler.Services;
 
 /// <summary>Provides functionality to monitor CPU utilisation across different operating systems (Windows, Linux) using a mix of system-specific and custom metrics.</summary>
 /// <remarks>
