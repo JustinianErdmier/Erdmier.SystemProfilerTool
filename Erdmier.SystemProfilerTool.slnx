@@ -1,8 +1,8 @@
 <Solution>
-  <Folder Name="/SolutionItems/">
-    <File Path=".gitignore" />
-  </Folder>
-  <Folder Name="/Source/">
-    <Project Path="SystemProfiler/SystemProfiler.csproj" />
-  </Folder>
+    <Folder Name="/SolutionItems/">
+        <File Path=".gitignore" />
+    </Folder>
+    <Folder Name="/Source/">
+        <Project Path="SystemProfiler/SystemProfiler.csproj" />
+    </Folder>
 </Solution>
