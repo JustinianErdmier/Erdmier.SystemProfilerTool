@@ -1,3 +1,11 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using Erdmier.SystemProfiler.Commands.Profile;
 
-Console.WriteLine("Hello, World!");
+CommandApp<ProfileCommand> app = new();
+
+app.Configure(config =>
+{
+    config.Settings.ApplicationName    = "System Profiler";
+    config.Settings.ApplicationVersion = "0.1.0";
+});
+
+return app.Run(args);
