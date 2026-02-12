@@ -16,8 +16,12 @@ public sealed class ProcessInfo
     public required int ThreadCount { get; init; }
 
     /// <summary>The total processor time.</summary>
-    public required TimeSpan TotalProcessorTime { get; init; }
+    public TimeSpan TotalProcessorTime { get; private set; } = TimeSpan.Zero;
 
     /// <summary>The working set size in megabytes.</summary>
     public required double WorkingSetMb { get; init; }
+
+    /// <summary>Updates the total processor time for the process.</summary>
+    /// <param name="timeSpan">The amount of processor time to set as the total processor time for the process.</param>
+    public void UpdateTotalProcessorTime(TimeSpan timeSpan) => TotalProcessorTime = timeSpan;
 }
