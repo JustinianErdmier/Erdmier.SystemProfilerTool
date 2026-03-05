@@ -235,18 +235,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
                     .AddRow("[blue]Memory Usage[/]", $"{minMem:F1}%", $"[yellow]{avgMem:F1}%[/]", $"[red]{maxMem:F1}%[/]");
 
         // Top processes table
-        var processStats = samples.SelectMany(s => s.Processes)
-                                  .GroupBy(p => p.ProcessName)
-                                  .Select(g => new
-                                  {
-                                      Name        = g.Key,
-                                      AvgMemoryMB = g.Average(p => p.WorkingSetMb),
-                                      MaxMemoryMB = g.Max(p => p.WorkingSetMb),
-                                      AvgThreads  = g.Average(p => p.ThreadCount)
-                                  })
-                                  .OrderByDescending(p => p.AvgMemoryMB)
-                                  .Take(count: 10)
-                                  .ToList();
+        var processStats = GetTopProcessStats(samples, takeCount: 10);
 
         Table processTable = new Table().Border(TableBorder.Rounded)
                                         .BorderColor(Color.Green)
@@ -470,18 +459,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
           .AppendLine($"Memory Usage: Min: {minMem:F1}%   Avg: {avgMem:F1}%   Max: {maxMem:F1}%")
           .AppendLine();
 
-        var processStats = samples.SelectMany(s => s.Processes)
-                                  .GroupBy(p => p.ProcessName)
-                                  .Select(g => new
-                                  {
-                                      Name        = g.Key,
-                                      AvgMemoryMB = g.Average(p => p.WorkingSetMb),
-                                      MaxMemoryMB = g.Max(p => p.WorkingSetMb),
-                                      AvgThreads  = g.Average(p => p.ThreadCount)
-                                  })
-                                  .OrderByDescending(p => p.AvgMemoryMB)
-                                  .Take(count: 15)
-                                  .ToList();
+        var processStats = GetTopProcessStats(samples, takeCount: 15);
 
         sb.AppendLine(value: "--------------------------------------------------------------------------------")
           .AppendLine(value: "TOP PROCESSES (by average memory usage)")
@@ -519,5 +497,20 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
         }
 
         File.WriteAllText(ProfileCommandSettings.DefineGeneratedFilePath(generatedTime), sb.ToString());
+    }
+
+    private static List<(string Name, double AvgMemoryMB, double MaxMemoryMB, double AvgThreads)> GetTopProcessStats(List<SystemSample> samples, int takeCount)
+    {
+        return samples.SelectMany(s => s.Processes)
+                      .GroupBy(p => p.ProcessName)
+                      .Select(g => (
+                          Name: g.Key,
+                          AvgMemoryMB: g.Average(p => p.WorkingSetMb),
+                          MaxMemoryMB: g.Max(p => p.WorkingSetMb),
+                          AvgThreads: g.Average(p => p.ThreadCount)
+                      ))
+                      .OrderByDescending(p => p.AvgMemoryMB)
+                      .Take(count: takeCount)
+                      .ToList();
     }
 }
