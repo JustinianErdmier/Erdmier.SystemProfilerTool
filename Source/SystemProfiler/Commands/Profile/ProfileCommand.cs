@@ -44,7 +44,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
 
         try
         {
-            await RunProfiler(settings);
+            await RunProfiler(settings, cancellationToken);
 
             AnsiConsole.WriteLine();
             AnsiConsole.MarkupLine($"[green]✓[/] Profiling complete. Results saved to: [link]{ProfileCommandSettings.GetGeneratedFilePath()}[/]");
@@ -59,7 +59,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
         }
     }
 
-    private static async Task RunProfiler(ProfileCommandSettings settings)
+    private static async Task RunProfiler(ProfileCommandSettings settings, CancellationToken cancellationToken)
     {
         int durationSeconds = settings.Duration;
         int rateSeconds     = settings.Rate;
@@ -75,7 +75,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
         // Allow initial reading to settle
         cpuMonitor.GetCpuUsage();
 
-        await Task.Delay(millisecondsDelay: 500);
+        await Task.Delay(millisecondsDelay: 500, cancellationToken);
 
         string platform = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "Windows" : RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "Linux" : "macOS";
 
@@ -108,6 +108,8 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
                          {
                              while (stopwatch.Elapsed < endTime)
                              {
+                                 cancellationToken.ThrowIfCancellationRequested();
+
                                  sampleCount++;
 
                                  SystemSample sample = CollectSample(sampleCount, cpuMonitor);
@@ -126,7 +128,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
                                  if (waitTime             > TimeSpan.Zero
                                      && stopwatch.Elapsed < endTime)
                                  {
-                                     await Task.Delay(waitTime);
+                                     await Task.Delay(waitTime, cancellationToken);
                                  }
                              }
 
