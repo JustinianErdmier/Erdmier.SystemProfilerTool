@@ -3,6 +3,6 @@
         <File Path=".gitignore" />
     </Folder>
     <Folder Name="/Source/">
-        <Project Path="SystemProfiler/SystemProfiler.csproj" />
+        <Project Path="Source/SystemProfiler/SystemProfiler.csproj" />
     </Folder>
 </Solution>
