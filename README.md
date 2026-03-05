@@ -29,7 +29,7 @@ Set-Location ~\{path to project}\Erdmier.SystemProfilerTool\
 Build, run, or publish the project:
 
 ```powershell
-dotnet run -c Release --project .\Source\SystemProfiler\
+dotnet build -c Release --project .\Source\SystemProfiler\
 ```
 
 ```powershell
