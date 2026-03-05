@@ -224,15 +224,10 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
                                         .AddColumn(new TableColumn(header: "[bold]Avg[/]").Centered())
                                         .AddColumn(new TableColumn(header: "[bold]Max[/]").Centered());
 
-        double avgCpu = samples.Average(s => s.OverallCpuPercent);
-        double maxCpu = samples.Max(s => s.OverallCpuPercent);
-        double minCpu = samples.Min(s => s.OverallCpuPercent);
-        double avgMem = samples.Average(s => s.MemoryUsagePercent);
-        double maxMem = samples.Max(s => s.MemoryUsagePercent);
-        double minMem = samples.Min(s => s.MemoryUsagePercent);
+        (UsageStats Cpu, UsageStats Memory) summaryStats = GetUsageSummaryStats(samples);
 
-        summaryTable.AddRow("[blue]CPU Usage[/]", $"{minCpu:F1}%", $"[yellow]{avgCpu:F1}%[/]", $"[red]{maxCpu:F1}%[/]")
-                    .AddRow("[blue]Memory Usage[/]", $"{minMem:F1}%", $"[yellow]{avgMem:F1}%[/]", $"[red]{maxMem:F1}%[/]");
+        summaryTable.AddRow("[blue]CPU Usage[/]", $"{summaryStats.Cpu.Min:F1}%", $"[yellow]{summaryStats.Cpu.Average:F1}%[/]", $"[red]{summaryStats.Cpu.Max:F1}%[/]")
+                    .AddRow("[blue]Memory Usage[/]", $"{summaryStats.Memory.Min:F1}%", $"[yellow]{summaryStats.Memory.Average:F1}%[/]", $"[red]{summaryStats.Memory.Max:F1}%[/]");
 
         // Top processes table
         List<(string Name, double AvgMemoryMB, double MaxMemoryMB, double AvgThreads)> processStats = GetTopProcessStats(samples, takeCount: 10);
@@ -448,15 +443,10 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
           .AppendLine(value: "SUMMARY")
           .AppendLine(value: "--------------------------------------------------------------------------------");
 
-        double avgCpu = samples.Average(s => s.OverallCpuPercent);
-        double maxCpu = samples.Max(s => s.OverallCpuPercent);
-        double minCpu = samples.Min(s => s.OverallCpuPercent);
-        double avgMem = samples.Average(s => s.MemoryUsagePercent);
-        double maxMem = samples.Max(s => s.MemoryUsagePercent);
-        double minMem = samples.Min(s => s.MemoryUsagePercent);
+        (UsageStats Cpu, UsageStats Memory) summaryStats = GetUsageSummaryStats(samples);
 
-        sb.AppendLine($"CPU Usage:    Min: {minCpu:F1}%   Avg: {avgCpu:F1}%   Max: {maxCpu:F1}%")
-          .AppendLine($"Memory Usage: Min: {minMem:F1}%   Avg: {avgMem:F1}%   Max: {maxMem:F1}%")
+        sb.AppendLine($"CPU Usage:    Min: {summaryStats.Cpu.Min:F1}%   Avg: {summaryStats.Cpu.Average:F1}%   Max: {summaryStats.Cpu.Max:F1}%")
+          .AppendLine($"Memory Usage: Min: {summaryStats.Memory.Min:F1}%   Avg: {summaryStats.Memory.Average:F1}%   Max: {summaryStats.Memory.Max:F1}%")
           .AppendLine();
 
         List<(string Name, double AvgMemoryMB, double MaxMemoryMB, double AvgThreads)> processStats = GetTopProcessStats(samples, takeCount: 15);
@@ -513,4 +503,19 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
                       .Take(takeCount)
                       .ToList();
     }
+
+    private static (UsageStats Cpu, UsageStats Memory) GetUsageSummaryStats(List<SystemSample> samples)
+    {
+        UsageStats cpuStats = new(samples.Min(s => s.OverallCpuPercent),
+                                  samples.Average(s => s.OverallCpuPercent),
+                                  samples.Max(s => s.OverallCpuPercent));
+
+        UsageStats memoryStats = new(samples.Min(s => s.MemoryUsagePercent),
+                                     samples.Average(s => s.MemoryUsagePercent),
+                                     samples.Max(s => s.MemoryUsagePercent));
+
+        return (cpuStats, memoryStats);
+    }
+
+    private readonly record struct UsageStats(double Min, double Average, double Max);
 }
