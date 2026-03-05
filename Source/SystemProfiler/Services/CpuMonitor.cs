@@ -116,11 +116,11 @@ public sealed class CpuMonitor : IDisposable
             return 0;
         }
 
-        double user   = double.Parse(parts[1]);
-        double nice   = double.Parse(parts[2]);
-        double system = double.Parse(parts[3]);
-        double idle   = double.Parse(parts[4]);
-        double ioWait = parts.Length > 5 ? double.Parse(parts[5]) : 0;
+        double user   = double.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture);
+        double nice   = double.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture);
+        double system = double.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture);
+        double idle   = double.Parse(parts[4], System.Globalization.CultureInfo.InvariantCulture);
+        double ioWait = parts.Length > 5 ? double.Parse(parts[5], System.Globalization.CultureInfo.InvariantCulture) : 0;
 
         double total     = user + nice + system + idle + ioWait;
         double idleTotal = idle + ioWait;
