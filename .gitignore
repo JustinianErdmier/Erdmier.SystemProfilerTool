@@ -246,3 +246,4 @@ FodyWeavers.xsd
 *.msm
 *.msp
 *.sln.iml
+/.claude/
