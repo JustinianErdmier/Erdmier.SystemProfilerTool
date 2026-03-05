@@ -39,7 +39,7 @@ public sealed class ProfileCommand : AsyncCommand<ProfileCommandSettings>
         AnsiConsole.Write(rule);
         AnsiConsole.WriteLine();
 
-        AnsiConsole.MarkupLine(format: "[grey]Starting profiler... Press [bold yellow]Ctrl+C[/] to stop early.[/]", Justify.Center);
+        AnsiConsole.MarkupLine(format: "[grey]Starting profiler... Press [bold yellow]Ctrl+C[/] to stop early.[/]");
         AnsiConsole.WriteLine();
 
         try
