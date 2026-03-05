@@ -1,8 +1,10 @@
 <Solution>
     <Folder Name="/SolutionItems/">
         <File Path=".gitignore" />
+        <File Path="README.md" />
     </Folder>
     <Folder Name="/Source/">
         <Project Path="Source/SystemProfiler/SystemProfiler.csproj" />
     </Folder>
+
 </Solution>
