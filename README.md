@@ -112,14 +112,6 @@ The generated log file contains:
     - CPU and memory metrics
     - Top 10 processes with PID, working set, private memory, and thread count
 
-## Dependencies
-
-| Package                                                                                                       | Version | Purpose                                        |
-|---------------------------------------------------------------------------------------------------------------|---------|------------------------------------------------|
-| [Spectre.Console](https://www.nuget.org/packages/Spectre.Console)                                             | 0.49.1  | Rich terminal output, tables, and live display |
-| [Spectre.Console.Cli](https://www.nuget.org/packages/Spectre.Console.Cli)                                     | 0.49.1  | Command-line argument parsing                  |
-| [System.Diagnostics.PerformanceCounter](https://www.nuget.org/packages/System.Diagnostics.PerformanceCounter) | 8.0.0   | Windows performance counters                   |
-
 ## Troubleshooting
 
 ### Permission Errors
